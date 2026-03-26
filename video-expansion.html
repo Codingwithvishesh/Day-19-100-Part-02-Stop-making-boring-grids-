@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Blue Horizon | Interactive Video Grid</title>
+  <!-- prevent favicon 404 -->
+  <link rel="icon" href="data:,">
+  <!-- Video.js core styles -->
+  <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+  <style>
+    /* ----- MODERN BLUE THEME & UPGRADED VISUALS ----- */
+    :root {
+      /* refined blue gradient palette */
+      --demo__spacing--sm: 10px;
+      --demo__spacing--md: 20px;
+      --demo__spacing--lg: 40px;
+      --demo__spacing--xl: 60px;
+      --demo__spacing--xxl: 80px;
+      --demo__radius: 36px;
+      --demo__radius--sm: 24px;
+      --demo__font-weight--extra-light: 200;
+      --demo__font-weight--light: 300;
+      --demo__font-weight--regular: 400;
+      --demo__font-weight--semi-bold: 500;
+      --demo__font-weight--bold: 600;
+      --demo__color--text: #ffffff;
+      
+      /* DEEP OCEAN BLUE GRADIENT */
+      --demo__color--bg-dark: #0a2f5a;
+      --demo__color--bg-light: #1e6f9f;
+      --demo__color--accent: #3b9eff;
+      --demo__color--hero-text: #f0f9ff;
+      --demo__gradient: linear-gradient(135deg, #0a2f5a 0%, #1877b2 55%, #2a9ddf 100%);
+      --demo__card-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255,255,255,0.08) inset;
+      --demo__icon--play: url("data:image/svg+xml,%3Csvg version='1.1' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 500' fill='rgba(255,255,255,0.9)'%3E%3Cpath d='M208.008 343.75l125-93.75-125-93.75v187.5zM250 41.992q85.938 0 146.973 61.035t61.035 146.973-61.035 146.973-146.973 61.035-146.973-61.035-61.035-146.973 61.035-146.973 146.973-61.035z'%3E%3C/path%3E%3C/svg%3E%0A");
+      --demo__icon--close: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='12' cy='12' r='11' stroke='white' stroke-width='1.5' fill='rgba(0,0,0,0.5)'/%3E%3Cpath d='M9 9L15 15M15 9L9 15' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E%0A");
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(145deg, #05263f 0%, #0a3a5c 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+    }
+
+    /* main wrapper with glassmorphism edge */
+    .s-wrapper {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      animation: fadeSlideUp 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    @keyframes fadeSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .s-wrapper .c-video-section {
+      margin: 0 auto;
+      background: var(--demo__gradient);
+      border-radius: var(--demo__radius);
+      color: var(--demo__color--hero-text);
+      overflow: hidden;
+      padding: var(--demo__spacing--xl) var(--demo__spacing--md) var(--demo__spacing--xxl);
+      text-align: center;
+      box-shadow: 0 30px 45px -20px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255,255,255,0.2);
+      backdrop-filter: blur(0px);
+      transition: all 0.2s;
+    }
+
+    /* modern header styling */
+    .s-wrapper .c-video-section__header {
+      margin-bottom: var(--demo__spacing--xl);
+      padding: 0 var(--demo__spacing--md);
+    }
+
+    .s-wrapper .c-video-section__title {
+      color: white;
+      font-size: 2.4rem !important;
+      font-weight: var(--demo__font-weight--light);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      margin: 0 0 12px 0;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      background: linear-gradient(135deg, #ffffff, #c7e9ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+
+    .s-wrapper .c-video-section__subtitle {
+      font-size: 1.2rem;
+      font-weight: var(--demo__font-weight--regular);
+      opacity: 0.9;
+      max-width: 550px;
+      margin: 16px auto 0;
+      line-height: 1.5;
+    }
+
+    /* VIDEO GRID - refined spacing & hover effect */
+    .s-wrapper .c-video-grid {
+      display: grid;
+      grid-gap: 48px 32px;
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 var(--demo__spacing--lg);
+      place-items: center;
+    }
+
+    @media (max-width: 880px) {
+      .s-wrapper .c-video-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+      .s-wrapper .c-video-section {
+        padding: 48px 16px 70px;
+      }
+    }
+
+    .s-wrapper .c-video-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      transition: transform 0.2s ease;
+    }
+
+    /* video tile container — circular resting state, smooth expansion */
+    .s-wrapper .c-ex-video {
+      align-items: center;
+      aspect-ratio: 1 / 1;
+      background: radial-gradient(circle at 30% 20%, #1a1f2e, #03060c);
+      background-size: cover;
+      background-position: center;
+      border-radius: 280px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      transition: all 0.55s cubic-bezier(0.2, 0.95, 0.4, 1.05);
+      width: 100%;
+      max-width: 280px;
+      box-shadow: var(--demo__card-shadow);
+      will-change: border-radius, aspect-ratio;
+    }
+
+    /* subtle hover glow for inactive videos */
+    .s-wrapper .c-ex-video:not(.is-active):hover {
+      transform: scale(1.02);
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(59,158,255,0.6);
+    }
+
+    /* active state: portrait (9:16) and modern radius */
+    .s-wrapper .c-ex-video.is-active {
+      aspect-ratio: 9 / 16 !important;
+      border-radius: var(--demo__radius--sm);
+      max-width: 320px;
+      width: 100%;
+      transition-duration: 0.45s;
+      cursor: default;
+      box-shadow: 0 35px 45px -15px rgba(0, 0, 0, 0.6);
+    }
+
+    /* close button — elegant, always on top when active */
+    .s-wrapper .c-ex-video__close {
+      aspect-ratio: 1;
+      background: var(--demo__icon--close) no-repeat center / 70%;
+      background-color: rgba(10, 30, 50, 0.65);
+      backdrop-filter: blur(3px);
+      border-radius: 50%;
+      display: none;
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      width: 38px;
+      height: 38px;
+      z-index: 20;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255,255,240,0.4);
+    }
+
+    .s-wrapper .c-ex-video__close:hover {
+      background-color: rgba(220, 60, 50, 0.85);
+      transform: scale(1.05);
+      border-color: white;
+    }
+
+    .s-wrapper .c-ex-video.is-active .c-ex-video__close {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Video.js player customization: perfect fit inside expanding tile */
+    .s-wrapper .c-ex-video .video-js {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: inherit;
+      overflow: hidden;
+    }
+
+    .s-wrapper .c-ex-video .vjs-tech {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* custom video player skin to match blue vibe */
+    .video-js .vjs-big-play-button {
+      background-color: rgba(0, 100, 180, 0.85) !important;
+      border: 2px solid rgba(255,255,255,0.8) !important;
+      border-radius: 50% !important;
+      box-shadow: 0 0 20px rgba(0,160,255,0.6);
+      transition: transform 0.2s;
+    }
+    .video-js .vjs-big-play-button:hover {
+      transform: scale(1.08);
+      background-color: #2a8bdd !important;
+    }
+
+    /* ensure poster covers nicely */
+    .s-wrapper .c-ex-video .vjs-poster {
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* FOOTER - made with love codingwithvishesh */
+    .creative-footer {
+      text-align: center;
+      margin-top: 48px;
+      padding: 20px 24px 12px;
+      font-size: 1rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.85);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      backdrop-filter: blur(3px);
+      letter-spacing: 0.5px;
+    }
+
+    .creative-footer .heart-icon {
+      display: inline-block;
+      font-size: 1.3rem;
+      animation: gentleBeat 1.6s infinite ease;
+      filter: drop-shadow(0 0 2px #ff8c9e);
+    }
+
+    @keyframes gentleBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    .creative-footer .credit-name {
+      font-weight: 600;
+      background: linear-gradient(120deg, #c0e0ff, #ffffff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: 0.8px;
+      margin-left: 6px;
+    }
+
+    .creative-footer a {
+      color: #b9e2ff;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .creative-footer a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+
+    /* smooth scroll and grid overflow */
+    .c-video-grid {
+      overflow-y: auto;
+      max-height: 680px;
+      scrollbar-width: thin;
+      scrollbar-color: #3b9eff #0a2f5a;
+    }
+    .c-video-grid::-webkit-scrollbar {
+      width: 6px;
+    }
+    .c-video-grid::-webkit-scrollbar-track {
+      background: #0a2f5a;
+      border-radius: 10px;
+    }
+    .c-video-grid::-webkit-scrollbar-thumb {
+      background: #3b9eff;
+      border-radius: 10px;
+    }
+
+    /* extra micro-interaction */
+    .c-ex-video .video-js:focus {
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="s-wrapper">
+  <section class="c-video-section">
+    <div class="c-video-section__header">
+      <h2 class="c-video-section__title">✦ VISION EXPANSION ✦</h2>
+      <div class="c-video-section__subtitle">
+        Immersive cinematic stories — tap play, watch them bloom
+      </div>
+    </div>
+    
+    <div class="c-video-grid">
+      <!-- VIDEO 1 - urban style -->
+      <div class="c-video-item">
+        <div class="c-ex-video js-ex-video" id="ex-video--first">
+          <div class="c-ex-video__close js-ex-video__close" data-parentid="ex-video--first" aria-label="Close video"></div>
+          <video class="c-ex-video__player video-js vjs-fluid vjs-9-16 vjs-big-play-centered" controls playsinline poster="https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&q=80&w=800&h=1422" data-setup="{}" data-parentid="ex-video--first">
+            <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+            <p class="vjs-no-js">To view this video please enable JavaScript, and consider upgrading to a web browser that supports HTML5 video</p>
+          </video>
+        </div>
+      </div>
+      
+      <!-- VIDEO 2 - scenic escapes -->
+      <div class="c-video-item">
+        <div class="c-ex-video js-ex-video" id="ex-video--second">
+          <div class="c-ex-video__close js-ex-video__close" data-parentid="ex-video--second" aria-label="Close video"></div>
+          <video class="c-ex-video__player video-js vjs-fluid vjs-9-16 vjs-big-play-centered" controls playsinline poster="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&q=80&w=800&h=1422" data-setup="{}" data-parentid="ex-video--second">
+            <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" type="video/mp4">
+            <p class="vjs-no-js">To view this video please enable JavaScript, and consider upgrading to a web browser that supports HTML5 video</p>
+          </video>
+        </div>
+      </div>
+      
+      <!-- VIDEO 3 - joyride dynamic -->
+      <div class="c-video-item">
+        <div class="c-ex-video js-ex-video" id="ex-video--third">
+          <div class="c-ex-video__close js-ex-video__close" data-parentid="ex-video--third" aria-label="Close video"></div>
+          <video class="c-ex-video__player video-js vjs-fluid vjs-9-16 vjs-big-play-centered" controls playsinline poster="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&q=80&w=800&h=1422" data-setup="{}" data-parentid="ex-video--third">
+            <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4" type="video/mp4">
+            <p class="vjs-no-js">To view this video please enable JavaScript, and consider upgrading to a web browser that supports HTML5 video</p>
+          </video>
+        </div>
+      </div>
+    </div>
+
+    <!-- ELEGANT FOOTER: made with love + codingwithvishesh -->
+    <div class="creative-footer">
+      <span class="heart-icon">❤️</span>
+      <span>made with love by</span>
+      <span class="credit-name">codingwithvishesh</span>
+      <span style="font-size: 1.1rem;">✨</span>
+    </div>
+  </section>
+</div>
+
+<script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+<script>
+  (function() {
+    // Grab all video players and close buttons
+    const ex_videos = document.querySelectorAll('.js-ex-video video');
+    const ex_video_close = document.querySelectorAll('.js-ex-video__close');
+
+    // Helper: safely reset a video container to circular state (remove active class & reload)
+    function collapseVideo(videoElement, parentContainer) {
+      if (!videoElement || !parentContainer) return;
+      videoElement.pause();
+      parentContainer.classList.remove('is-active');
+      // reset video source to ensure poster reappears and playback state is fresh
+      setTimeout(() => {
+        // avoids reload flicker if video was already loading
+        videoElement.load();
+      }, 80);
+    }
+
+    // Enhanced: when a video starts playing, expand it, collapse all others gracefully
+    ex_videos.forEach(function(videoEl) {
+      const parentId = videoEl.dataset.parentid;
+      const parentContainer = document.getElementById(parentId);
+      if (!parentContainer) return;
+
+      // PLAY event: expand current, collapse any other playing videos
+      videoEl.addEventListener('play', () => {
+        // first, ensure that any other active videos are collapsed & paused
+        ex_videos.forEach(function(otherVideo) {
+          if (otherVideo !== videoEl) {
+            const otherParentId = otherVideo.dataset.parentid;
+            const otherParent = document.getElementById(otherParentId);
+            if (otherParent && otherParent.classList.contains('is-active')) {
+              // pause other video
+              otherVideo.pause();
+              // remove active class from other parent container
+              otherParent.classList.remove('is-active');
+              // reset other video source for fresh state
+              setTimeout(() => {
+                otherVideo.load();
+              }, 80);
+            } else if (otherParent) {
+              // edge: just to be safe if some residual state
+              otherParent.classList.remove('is-active');
+            }
+          }
+        });
+        // expand current video container (add active class)
+        parentContainer.classList.add('is-active');
+      });
+
+      // when video ends, collapse automatically and reset
+      videoEl.addEventListener('ended', () => {
+        // only collapse if still active, prevents weird race conditions
+        if (parentContainer.classList.contains('is-active')) {
+          videoEl.pause();
+          parentContainer.classList.remove('is-active');
+          setTimeout(() => {
+            videoEl.load();
+          }, 100);
+        }
+      });
+
+      // Optional: if video gets paused externally (like close button handled separately)
+      // but no additional action needed.
+    });
+
+    // CLOSE BUTTON logic: fully collapse the video and reset
+    ex_video_close.forEach((closeBtn) => {
+      const parentId = closeBtn.dataset.parentid;
+      const parentContainer = document.getElementById(parentId);
+      if (!parentContainer) return;
+
+      const videoInside = parentContainer.querySelector('video');
+      if (!videoInside) return;
+
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();  // prevent unintended bubbling
+        if (videoInside) {
+          videoInside.pause();
+        }
+        parentContainer.classList.remove('is-active');
+        // reset video source to show poster and clear play state
+        setTimeout(() => {
+          if (videoInside) {
+            videoInside.load();
+          }
+        }, 100);
+      });
+    });
+
+    // Small UX improvement: when clicking on the container (but not on close button or controls)
+    // we mimic a trigger only if video not active. However default behavior relies on video play button.
+    // To avoid breaking, we add a quality-of-life: if container is clicked and video is not active, we programmatically
+    // click the big play button? Instead we respect Video.js default. No forced override.
+
+    // Additional polish: prevent active video from losing state when scrolling
+    // Also handle any potential race with multiple videos expanding simultaneously
+    // Ensure video players that are reset after load do not keep "is-active" stuck.
+    window.addEventListener('load', () => {
+      // pre-warm: all video elements start collapsed and fresh
+      ex_videos.forEach(vid => {
+        const parent = document.getElementById(vid.dataset.parentid);
+        if (parent && parent.classList.contains('is-active')) {
+          parent.classList.remove('is-active');
+          vid.load();
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
